@@ -101,10 +101,12 @@ export function createRunAnimation(skeleton, hipPos, markerPositions) {
     const qDownL = makeArmDownQuaternion(markerPositions, 'left_shoulder', 'left_elbow');
     const qDownR = makeArmDownQuaternion(markerPositions, 'right_shoulder', 'right_elbow');
 
-    const armSwingAngle = Math.PI / 5; // ~36 degrees, a more powerful swing
+    // Make the forward arm swing more pronounced than the backward swing for a more powerful run.
+    const armSwingForwardAngle = Math.PI / 4.5; // ~40 degrees forward
+    const armSwingBackwardAngle = Math.PI / 9;  // ~20 degrees backward
 
-    const qSwingFwd = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, armSwingAngle));
-    const qSwingBack = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -armSwingAngle));
+    const qSwingFwd = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, armSwingForwardAngle));
+    const qSwingBack = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -armSwingBackwardAngle));
 
     // Right arm swings forward with left leg.
     runTracks.push(new THREE.QuaternionKeyframeTrack(`${shoulderR.name}.quaternion`, runTimes, [
@@ -124,8 +126,8 @@ export function createRunAnimation(skeleton, hipPos, markerPositions) {
         ...qDownL.clone().premultiply(qSwingBack).toArray(),
     ], interpolation));
 
-    // Elbows are bent more in a run.
-    const elbowRunBend = Math.PI / 3; // 60 degree bend
+    // Elbows are bent more in a run. Increased slightly to match new swing.
+    const elbowRunBend = Math.PI / 2.5; // 72 degree bend
     const qElbowL = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, elbowRunBend, 0));
     const qElbowR = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -elbowRunBend, 0));
     runTracks.push(new THREE.QuaternionKeyframeTrack(`${elbowL.name}.quaternion`, [0], qElbowL.toArray()));
