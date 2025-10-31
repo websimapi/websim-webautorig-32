@@ -128,8 +128,11 @@ export function createRunAnimation(skeleton, hipPos, markerPositions) {
 
     // Elbows are bent more in a run. Increased slightly to match new swing.
     const elbowRunBend = Math.PI / 2.5; // 72 degree bend
-    const qElbowL = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, elbowRunBend, 0));
-    const qElbowR = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -elbowRunBend, 0));
+    // Bend should be around Z-axis for a natural bicep curl motion, assuming T-pose local bone orientation.
+    // Left elbow: positive Z rotation.
+    const qElbowL = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, elbowRunBend));
+    // Right elbow: also positive Z rotation, assuming the bone's local axes are mirrored correctly.
+    const qElbowR = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, elbowRunBend));
     runTracks.push(new THREE.QuaternionKeyframeTrack(`${elbowL.name}.quaternion`, [0], qElbowL.toArray()));
     runTracks.push(new THREE.QuaternionKeyframeTrack(`${elbowR.name}.quaternion`, [0], qElbowR.toArray()));
 
