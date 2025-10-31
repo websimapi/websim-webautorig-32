@@ -130,7 +130,7 @@ export function createRunAnimation(skeleton, hipPos, markerPositions) {
     const elbowRunBend = Math.PI / 2.5; // 72 degree bend
     // The inward angle corrects the forearms from splaying outwards.
     // A positive Y rotation on the left and negative on the right brings them inward.
-    const forearmInwardAngle = Math.PI / 18; // 10 degrees inward
+    const forearmInwardAngle = Math.PI / 9; // 20 degrees inward
 
     // Euler order 'YXZ' is used to apply the inward twist (Y) before the main bend (Z).
     const qElbowL = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, forearmInwardAngle, elbowRunBend, 'YXZ'));
